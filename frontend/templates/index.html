@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoverCraft AI — Personalized Cover Letter & Email Generator</title>
+    <meta name="description" content="Generate personalized, AI-powered cover letters and professional emails tailored to any job description. Stand out from the crowd.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Animated background orbs -->
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <span class="logo-icon">✦</span>
+                <span class="logo-text">CoverCraft<span class="logo-ai">AI</span></span>
+            </div>
+            <p class="tagline">AI-Powered Cover Letters & Emails That Land Interviews</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <div class="app-grid">
+
+            <!-- Left Panel: Input Form -->
+            <section class="panel panel-form" id="form-panel">
+                <div class="panel-header">
+                    <h1 class="panel-title">
+                        <span class="panel-icon">📝</span>
+                        Your Details
+                    </h1>
+                    <p class="panel-subtitle">Fill in your information to generate tailored application materials</p>
+                </div>
+
+                <form id="generator-form" class="form" novalidate>
+                    <!-- Personal Info Group -->
+                    <div class="form-group-header">
+                        <span class="group-icon">👤</span>
+                        <span>Personal Information</span>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="input-name" class="form-label">Full Name</label>
+                            <input type="text" id="input-name" class="form-input" placeholder="e.g. Nikunj Variya" required>
+                            <span class="field-error" id="error-name"></span>
+                        </div>
+                        <div class="form-field">
+                            <label for="input-job-role" class="form-label">Target Job Role</label>
+                            <input type="text" id="input-job-role" class="form-input" placeholder="e.g. Frontend Developer" required>
+                            <span class="field-error" id="error-job-role"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="input-company" class="form-label">Company Name</label>
+                            <input type="text" id="input-company" class="form-input" placeholder="e.g. Google" required>
+                            <span class="field-error" id="error-company"></span>
+                        </div>
+                        <div class="form-field">
+                            <label for="input-tone" class="form-label">Tone</label>
+                            <div class="select-wrapper">
+                                <select id="input-tone" class="form-input form-select">
+                                    <option value="formal">🎩 Formal</option>
+                                    <option value="friendly">😊 Friendly</option>
+                                    <option value="confident" selected>💪 Confident</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Skills & Experience Group -->
+                    <div class="form-group-header">
+                        <span class="group-icon">💼</span>
+                        <span>Skills & Experience</span>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="input-skills" class="form-label">Key Skills</label>
+                        <input type="text" id="input-skills" class="form-input" placeholder="e.g. Python, Flask, React, Machine Learning" required>
+                        <span class="field-hint">Separate skills with commas</span>
+                        <span class="field-error" id="error-skills"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="input-experience" class="form-label">Experience</label>
+                        <textarea id="input-experience" class="form-input form-textarea" rows="3" placeholder="e.g. 2 years as a Full Stack Developer at TechCorp, built RESTful APIs and dashboards..." required></textarea>
+                        <span class="field-error" id="error-experience"></span>
+                    </div>
+
+                    <!-- Job Details Group -->
+                    <div class="form-group-header">
+                        <span class="group-icon">📋</span>
+                        <span>Job Details</span>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="input-jd" class="form-label">Job Description</label>
+                        <textarea id="input-jd" class="form-input form-textarea form-textarea-lg" rows="5" placeholder="Paste the full job description here..." required></textarea>
+                        <span class="field-error" id="error-jd"></span>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" id="btn-generate" class="btn-generate">
+                        <span class="btn-text">
+                            <span class="btn-icon">✨</span>
+                            Generate Cover Letter & Email
+                        </span>
+                        <span class="btn-loading" style="display:none;">
+                            <span class="spinner"></span>
+                            Crafting your materials...
+                        </span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Right Panel: Output -->
+            <section class="panel panel-output" id="output-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">
+                        <span class="panel-icon">🚀</span>
+                        Generated Output
+                    </h2>
+                    <p class="panel-subtitle">Your AI-crafted cover letters and emails will appear here</p>
+                </div>
+
+                <!-- Empty state -->
+                <div class="output-empty" id="output-empty">
+                    <div class="empty-illustration">
+                        <div class="empty-icon">📮</div>
+                        <div class="empty-sparkle sparkle-1">✦</div>
+                        <div class="empty-sparkle sparkle-2">✧</div>
+                        <div class="empty-sparkle sparkle-3">✦</div>
+                    </div>
+                    <h3 class="empty-title">Ready to craft your perfect application</h3>
+                    <p class="empty-text">Fill in your details on the left and hit generate. Our AI will create personalized cover letters and emails tailored to your target role.</p>
+                    <div class="empty-features">
+                        <div class="feature-chip">
+                            <span>🎯</span> Job-Specific
+                        </div>
+                        <div class="feature-chip">
+                            <span>🤖</span> AI-Powered
+                        </div>
+                        <div class="feature-chip">
+                            <span>⚡</span> Instant
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Error state -->
+                <div class="output-error" id="output-error" style="display:none;">
+                    <div class="error-icon">⚠️</div>
+                    <p class="error-message" id="error-message"></p>
+                    <button class="btn-retry" id="btn-retry">Try Again</button>
+                </div>
+
+                <!-- Result content -->
+                <div class="output-content" id="output-content" style="display:none;">
+                    <div class="output-actions">
+                        <button class="action-btn" id="btn-copy" title="Copy all">
+                            <span class="action-icon">📋</span>
+                            <span>Copy All</span>
+                        </button>
+                        <button class="action-btn" id="btn-download" title="Download as text">
+                            <span class="action-icon">💾</span>
+                            <span>Download</span>
+                        </button>
+                        <button class="action-btn" id="btn-regenerate" title="Regenerate">
+                            <span class="action-icon">🔄</span>
+                            <span>Regenerate</span>
+                        </button>
+                    </div>
+                    <div class="output-text" id="output-text"></div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Built with <span class="heart">♥</span> using Flask & OpenRouter AI</p>
+    </footer>
+
+    <!-- Toast notification -->
+    <div class="toast" id="toast">
+        <span class="toast-icon">✅</span>
+        <span class="toast-message" id="toast-message">Copied to clipboard!</span>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cover Letter Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Cover Letter & Email Generator</h1>
+
+<form id="form">
+    <input type="text" id="name" placeholder="Your Name" required>
+    <input type="text" id="job_role" placeholder="Job Role" required>
+    <input type="text" id="company" placeholder="Company Name" required>
+
+    <textarea id="skills" placeholder="Skills (comma separated)" required></textarea>
+    <textarea id="experience" placeholder="Experience" required></textarea>
+    <textarea id="job_description" placeholder="Job Description" required></textarea>
+
+    <select id="tone">
+        <option value="formal">Formal</option>
+        <option value="friendly">Friendly</option>
+        <option value="confident">Confident</option>
+    </select>
+
+    <button type="submit">Generate</button>
+</form>
+
+<div id="loading">Generating...</div>
+
+<div id="output"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
